@@ -1,5 +1,6 @@
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import NavigationWrapper from "./components/NavigationWrapper";
 import Home from "./components/Home";
 import BooksPage from "./components/BooksPage";
@@ -38,6 +39,7 @@ const App: React.FC = () => {
           <Route path="/refund" element={<RefundPolicy />} />
         </Routes>
       </main>
+      <Analytics />
     </div>
   );
 };
