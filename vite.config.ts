@@ -11,8 +11,6 @@ export default defineConfig({
   plugins: [
     react(),
     ViteImageOptimizer({
-      plugins: ['optipng'],
-      optipng: { optimization: 6 },
     }),
   ],
   resolve: {

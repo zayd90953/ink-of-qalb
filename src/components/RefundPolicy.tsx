@@ -6,7 +6,7 @@ const RefundPolicy: React.FC = () => {
       <div className="max-w-4xl mx-auto prose prose-invert">
         <h1 className="text-4xl md:text-5xl font-serif mb-8">Refund Policy</h1>
         <p className="text-gray-400 text-sm mb-8">
-          Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+          Last updated: November 27, 2026
         </p>
 
         <section className="mb-8">

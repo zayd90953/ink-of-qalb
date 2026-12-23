@@ -1,3 +1,4 @@
+
 import { Routes, Route, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import NavigationWrapper from "./components/NavigationWrapper";
@@ -9,6 +10,7 @@ import Privacy from "./components/Privacy";
 import Terms from "./components/Terms";
 import Cookies from "./components/Cookies";
 import RefundPolicy from "./components/RefundPolicy";
+import { Analytics } from "@vercel/analytics/react";
 
 function ScrollToTop() {
   const location = useLocation();
@@ -38,6 +40,9 @@ const App: React.FC = () => {
           <Route path="/refund" element={<RefundPolicy />} />
         </Routes>
       </main>
+
+      {/* Vercel Web Analytics */}
+      <Analytics />
     </div>
   );
 };

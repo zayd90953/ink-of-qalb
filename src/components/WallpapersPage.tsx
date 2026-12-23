@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { sanityClient } from "../sanityClient";
 import OptimizedImage from './OptimizedImage';
@@ -19,6 +19,7 @@ type Wallpaper = {
 
 export default function WallpapersPage() {
   const [wallpapers, setWallpapers] = useState<Wallpaper[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const [activeCategory, setActiveCategory] = useState("all");
 
   useEffect(() => {
@@ -37,8 +38,14 @@ export default function WallpapersPage() {
           }
         }
       `)
-      .then((data) => setWallpapers(data))
-      .catch(console.error);
+      .then((data) => {
+        setWallpapers(data);
+        setStatus("ready");
+      })
+      .catch((err) => {
+        console.error(err);
+        setStatus("failed");
+      });
   }, []);
 
   const categories = [
@@ -78,6 +85,12 @@ export default function WallpapersPage() {
             </button>
           ))}
         </div>
+
+        <p className="text-gray-400 mb-6" role="status">
+          {status === "loading" && "Loading…"}
+          {status === "failed" && "Could not load wallpapers. Please refresh the page."}
+          {status === "ready" && wallpapers.length === 0 && "No wallpapers yet. Check back soon."}
+        </p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {filteredWallpapers.map((w) => (

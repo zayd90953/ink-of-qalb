@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { sanityClient } from "../sanityClient";
 import OptimizedImage from './OptimizedImage';
@@ -19,6 +19,7 @@ type Book = {
 
 export default function BooksPage() {
   const [books, setBooks] = useState<Book[]>([]);
+  const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const [activeCategory, setActiveCategory] = useState("all");
 
   useEffect(() => {
@@ -37,8 +38,14 @@ export default function BooksPage() {
           }
         }
       `)
-      .then((data) => setBooks(data))
-      .catch(console.error);
+      .then((data) => {
+        setBooks(data);
+        setStatus("ready");
+      })
+      .catch((err) => {
+        console.error(err);
+        setStatus("failed");
+      });
   }, []);
 
   const categories = [
@@ -78,6 +85,12 @@ export default function BooksPage() {
             </button>
           ))}
         </div>
+
+        <p className="text-gray-400 mb-6" role="status">
+          {status === "loading" && "Loading…"}
+          {status === "failed" && "Could not load books. Please refresh the page."}
+          {status === "ready" && books.length === 0 && "No books yet. Check back soon."}
+        </p>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
           {filteredBooks.map((b) => (

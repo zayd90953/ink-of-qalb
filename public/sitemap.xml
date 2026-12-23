@@ -2,42 +2,42 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
   <url>
-    <loc>https://inkofqalb.vercel.app/</loc>
+    <loc>https://ink-of-qalb.vercel.app/</loc>
     <priority>1.0</priority>
   </url>
 
   <url>
-    <loc>https://inkofqalb.vercel.app/wallpapers</loc>
+    <loc>https://ink-of-qalb.vercel.app/wallpapers</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://inkofqalb.vercel.app/books</loc>
+    <loc>https://ink-of-qalb.vercel.app/books</loc>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://inkofqalb.vercel.app/contact</loc>
+    <loc>https://ink-of-qalb.vercel.app/contact</loc>
     <priority>0.6</priority>
   </url>
 
   <url>
-    <loc>https://inkofqalb.vercel.app/privacy</loc>
+    <loc>https://ink-of-qalb.vercel.app/privacy</loc>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://inkofqalb.vercel.app/terms</loc>
+    <loc>https://ink-of-qalb.vercel.app/terms</loc>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://inkofqalb.vercel.app/cookies</loc>
+    <loc>https://ink-of-qalb.vercel.app/cookies</loc>
     <priority>0.5</priority>
   </url>
 
   <url>
-    <loc>https://inkofqalb.vercel.app/refund</loc>
+    <loc>https://ink-of-qalb.vercel.app/refund</loc>
     <priority>0.5</priority>
   </url>
 </urlset>

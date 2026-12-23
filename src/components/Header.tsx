@@ -1,7 +1,7 @@
 import React from 'react';
 import { Menu } from 'lucide-react';
 import { Logo } from './Logo';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 interface HeaderProps {
   scrolled: boolean;
@@ -9,6 +9,7 @@ interface HeaderProps {
 }
 
 const Header: React.FC<HeaderProps> = ({ scrolled, onOpenMenu }) => {
+  const showBrand = useLocation().pathname !== '/' || scrolled;
   return (
     <header 
       className={`fixed top-0 left-0 right-0 z-30 transition-all duration-700 ease-in-out px-6 py-5 md:px-12 flex items-center justify-between bg-black/70 backdrop-blur-md border-b border-white/5 ${
@@ -18,7 +19,7 @@ const Header: React.FC<HeaderProps> = ({ scrolled, onOpenMenu }) => {
       {/* BRAND */}
       <Link
         to="/"
-        className={`flex items-center gap-3 transition-opacity duration-500 focus:outline-none ${scrolled ? 'opacity-100' : 'opacity-0'}`}
+        className={`flex items-center gap-3 transition-opacity duration-500 focus:outline-none ${showBrand ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
       >
         <Logo className="w-6 h-6 text-white" />
         <span className="font-serif text-xl tracking-widest font-bold text-white uppercase">

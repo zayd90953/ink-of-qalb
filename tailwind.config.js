@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
+export default {
   content: [
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
@@ -7,8 +7,8 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['var(--font-cinzel)', 'serif'],
-        sans: ['var(--font-montserrat)', 'sans-serif'],
+        serif: ['Cinzel', 'serif'],
+        sans: ['Montserrat', 'sans-serif'],
       },
       colors: {
         black: '#050505',

@@ -4,7 +4,7 @@ import { Instagram, Facebook, Mail } from 'lucide-react';
 const Contact: React.FC = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
 
   const validate = (): boolean => {
     const newErrors: { name?: string; email?: string; message?: string } = {};
@@ -28,11 +28,24 @@ const Contact: React.FC = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (validate()) {
-      setSubmitted(true);
-      setTimeout(() => setSubmitted(false), 3000);
+    if (!validate()) return;
+    const form = e.currentTarget;
+    setStatus('sending');
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+      form.reset();
+      setFormData({ name: '', email: '', message: '' });
+      setStatus('sent');
+    } catch (err) {
+      console.error(err);
+      setStatus('failed');
     }
   };
 
@@ -120,9 +133,9 @@ const Contact: React.FC = () => {
                 {errors.message && <p className="text-red-500 text-xs mt-1">{errors.message}</p>}
               </div>
               <fieldset className="mb-4">
-                <legend className="block text-sm font-sans text-gray-300 mb-2">
+                <legend className="block text-sm font-sans text-gray-700 mb-2">
                   I agree to the processing of my data as described in the{' '}
-                  <a href="/privacy" className="text-white underline hover:text-gray-300" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                  <a href="/privacy" className="text-black underline" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
                   .
                 </legend>
                 <input
@@ -133,14 +146,17 @@ const Contact: React.FC = () => {
                   aria-required="true"
                   className="mr-2 h-4 w-4 accent-black"
                 />
-                <label htmlFor="formConsent" className="text-sm font-sans text-gray-300">
+                <label htmlFor="formConsent" className="text-sm font-sans text-gray-700">
                   I consent to having this website store and process the information I submit through this form.
                 </label>
               </fieldset>
-              <button type="submit" className="w-full md:w-auto bg-black text-white px-10 py-4 text-sm uppercase tracking-widest hover:bg-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-black">
-                Send Message
+              <button type="submit" disabled={status === 'sending'} className="w-full md:w-auto bg-black text-white px-10 py-4 text-sm uppercase tracking-widest hover:bg-gray-900 transition-colors focus:outline-none focus:ring-2 focus:ring-black focus:ring-offset-2 disabled:opacity-50">
+                {status === 'sending' ? 'Sending…' : 'Send Message'}
               </button>
-              {submitted && <p className="text-green-600 text-sm mt-2" role="status" aria-live="polite">Message sent successfully!</p>}
+              <p className={`text-sm mt-2 ${status === 'failed' ? 'text-red-600' : 'text-green-700'}`} role="status">
+                {status === 'sent' && 'Message sent successfully!'}
+                {status === 'failed' && 'Message could not be sent. Please email inkofqalb@gmail.com.'}
+              </p>
             </form>
           </div>
         </div>
